@@ -25,16 +25,17 @@
   <p>
     <button onclick = "updateCalculation(0)">0</button>
     <button onclick = "updateCalculation('.')">.</button>
-    <button onclick = "calculation = eval(calculation); console.log(calculation)">=</button>
+     <button onclick = "calculation = eval(calculation); console.log(calculation)">=</button>
     <button onclick = "updateCalculation(' / ')">/</button>
   </p>
   <p>
-    <button onclick = "calculation = ''; console.log(calculation)">Clear</button>
+    <button onclick = "calculation = ''; localStorage.removeItem('calculation')">Clear</button>
   </p>
 <script>
-  let calculation = '';
+  let calculation = localStorage.getItem('calculation') || ''; // Retrieve the current calculation from local storage or initialize it as an empty string if not found
   function updateCalculation (value) {
     calculation += value;
+    localStorage.setItem('calculation', calculation); // Store the current calculation in local storage
     console.log(calculation);
   }
 </script>
