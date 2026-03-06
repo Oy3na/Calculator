@@ -4,6 +4,7 @@
     <title>Calculator</title> 
   </head>
 <body>
+  <p class="js-message"></p>
   <p>
     <button onclick = "updateCalculation(1)">1</button>
     <button onclick = "updateCalculation(2)">2</button>
@@ -25,18 +26,26 @@
   <p>
     <button onclick = "updateCalculation(0)">0</button>
     <button onclick = "updateCalculation('.')">.</button>
-     <button onclick = "calculation = eval(calculation); console.log(calculation)">=</button>
+    <button onclick = "calculation = eval(calculation); document.querySelector('.js-message').innerHTML = calculation; localStorage.setItem('calculation', calculation);
+    ">=</button>
     <button onclick = "updateCalculation(' / ')">/</button>
   </p>
   <p>
-    <button onclick = "calculation = ''; localStorage.removeItem('calculation')">Clear</button>
+    <button onclick = "calculation = ''; localStorage.removeItem('calculation'); displayCalculation();">Clear</button>
   </p>
 <script>
-  let calculation = localStorage.getItem('calculation') || ''; // Retrieve the current calculation from local storage or initialize it as an empty string if not found
+   let calculation = localStorage.getItem('calculation') || ''; // Retrieve the current calculation from local storage or initialize it as an empty string if not found
+
+  displayCalculation(); // Display the current calculation on the page
+
   function updateCalculation (value) {
     calculation += value;
+    displayCalculation();
     localStorage.setItem('calculation', calculation); // Store the current calculation in local storage
-    console.log(calculation);
+  }
+
+  function displayCalculation () {
+    document.querySelector('.js-message').innerHTML = calculation;
   }
 </script>
 </body>
