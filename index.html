@@ -1,52 +1,39 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Calculator</title> 
+    <title>Calculator</title>
+    <link rel="stylesheet" href="index.css"> 
   </head>
 <body>
-  <p class="js-message"></p>
+  <p class="js-message message"></p>
   <p>
-    <button onclick = "updateCalculation(1)">1</button>
-    <button onclick = "updateCalculation(2)">2</button>
-    <button onclick = "updateCalculation(3)">3</button>
-    <button onclick = "updateCalculation(' + ')">+</button>
+    <button onclick = "updateCalculation(1)" class="numeric">1</button>
+    <button onclick = "updateCalculation(2)" class="numeric">2</button>
+    <button onclick = "updateCalculation(3)" class="numeric">3</button>
+    <button onclick = "updateCalculation(' + ')" class="math">+</button>
   </p>
   <p>
-    <button onclick = "updateCalculation(4)">4</button>
-    <button onclick = "updateCalculation(5)">5</button>
-    <button onclick = "updateCalculation(6)">6</button>
-    <button onclick = "updateCalculation(' - ')">-</button>
+    <button onclick = "updateCalculation(4)" class="numeric">4</button>
+    <button onclick = "updateCalculation(5)" class="numeric">5</button>
+    <button onclick = "updateCalculation(6)" class="numeric">6</button>
+    <button onclick = "updateCalculation(' - ')" class="math">-</button>
   </p>
   <p>
-    <button onclick = "updateCalculation(7)">7</button>
-    <button onclick = "updateCalculation(8)">8</button>
-    <button onclick = "updateCalculation(9)">9</button>
-    <button onclick = "updateCalculation(' * ')">*</button>
+    <button onclick = "updateCalculation(7)" class="numeric">7</button>
+    <button onclick = "updateCalculation(8)" class="numeric">8</button>
+    <button onclick = "updateCalculation(9)" class="numeric">9</button>
+    <button onclick = "updateCalculation(' * ')" class="math">*</button>
   </p>
   <p>
-    <button onclick = "updateCalculation(0)">0</button>
-    <button onclick = "updateCalculation('.')">.</button>
+    <button onclick = "updateCalculation(0)" class="numeric">0</button>
+    <button onclick = "updateCalculation('.')" class="numeric">.</button>
     <button onclick = "calculation = eval(calculation); document.querySelector('.js-message').innerHTML = calculation; localStorage.setItem('calculation', calculation);
-    ">=</button>
-    <button onclick = "updateCalculation(' / ')">/</button>
+    " class="numeric">=</button>
+    <button onclick = "updateCalculation(' / ')" class="math">/</button>
   </p>
   <p>
-    <button onclick = "calculation = ''; localStorage.removeItem('calculation'); displayCalculation();">Clear</button>
+    <button onclick = "calculation = ''; localStorage.removeItem('calculation'); displayCalculation();" class="numeric clear">Clear</button>
   </p>
-<script>
-   let calculation = localStorage.getItem('calculation') || ''; // Retrieve the current calculation from local storage or initialize it as an empty string if not found
-
-  displayCalculation(); // Display the current calculation on the page
-
-  function updateCalculation (value) {
-    calculation += value;
-    displayCalculation();
-    localStorage.setItem('calculation', calculation); // Store the current calculation in local storage
-  }
-
-  function displayCalculation () {
-    document.querySelector('.js-message').innerHTML = calculation;
-  }
-</script>
+<script src="index.js"></script>
 </body>
 </html>
